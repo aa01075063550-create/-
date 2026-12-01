@@ -63,7 +63,8 @@ export const ReviewDashboardView: React.FC<ReviewDashboardViewProps> = ({
     }).sort((a, b) => {
       if (sortOption === 'highest') return b.rating - a.rating;
       if (sortOption === 'lowest') return a.rating - b.rating;
-      return new Date(b.date).getTime() - new Date(a.date).getTime();
+      const toTime = (d: string) => new Date(d.replace(/\./g, '-')).getTime() || 0;
+      return toTime(b.date) - toTime(a.date);
     });
   }, [allReviews, selectedPackageId, selectedTripType, selectedStarRating, selectedTag, sortOption]);
 
@@ -151,6 +152,8 @@ export const ReviewDashboardView: React.FC<ReviewDashboardViewProps> = ({
   // -------------------------------------------------------------
   useEffect(() => {
     if (!tagChartRef.current) return;
+    // Reference d3.transition so production bundlers (Rolldown/Rollup) retain d3-transition side-effects
+    const hasTransition = typeof d3.transition === 'function';
     const svg = d3.select(tagChartRef.current);
     svg.selectAll('*').remove();
 
@@ -280,11 +283,15 @@ export const ReviewDashboardView: React.FC<ReviewDashboardViewProps> = ({
       });
 
     // Smooth entry transition
-    bars
-      .transition()
-      .duration(700)
-      .ease(d3.easeCubicOut)
-      .attr('width', (d) => xScale(d.count));
+    if (hasTransition && typeof bars.transition === 'function') {
+      bars
+        .transition()
+        .duration(700)
+        .ease(d3.easeCubicOut)
+        .attr('width', (d) => xScale(d.count));
+    } else {
+      bars.attr('width', (d) => xScale(d.count));
+    }
 
     // Value Labels on bar ends
     g.selectAll('.label')
@@ -437,15 +444,19 @@ export const ReviewDashboardView: React.FC<ReviewDashboardViewProps> = ({
       });
 
     // Smooth arc animation from start angle
-    paths
-      .transition()
-      .duration(700)
-      .attrTween('d', function (d) {
-        const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d);
-        return function (t) {
-          return arc(i(t)) || '';
-        };
-      });
+    if (typeof d3.transition === 'function' && typeof paths.transition === 'function') {
+      paths
+        .transition()
+        .duration(700)
+        .attrTween('d', function (d) {
+          const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d);
+          return function (t) {
+            return arc(i(t)) || '';
+          };
+        });
+    } else {
+      paths.attr('d', (d) => arc(d) || '');
+    }
 
     // Center Display inside Donut
     const centerGroup = g.append('g').attr('text-anchor', 'middle');
@@ -621,12 +632,18 @@ export const ReviewDashboardView: React.FC<ReviewDashboardViewProps> = ({
       });
 
     // Bar growth animation
-    bars
-      .transition()
-      .duration(700)
-      .ease(d3.easeCubicOut)
-      .attr('y', (d) => yScale(d.avg))
-      .attr('height', (d) => innerHeight - yScale(d.avg));
+    if (typeof d3.transition === 'function' && typeof bars.transition === 'function') {
+      bars
+        .transition()
+        .duration(700)
+        .ease(d3.easeCubicOut)
+        .attr('y', (d) => yScale(d.avg))
+        .attr('height', (d) => innerHeight - yScale(d.avg));
+    } else {
+      bars
+        .attr('y', (d) => yScale(d.avg))
+        .attr('height', (d) => innerHeight - yScale(d.avg));
+    }
 
     // Value Labels above bars
     g.selectAll('.bar-label')
