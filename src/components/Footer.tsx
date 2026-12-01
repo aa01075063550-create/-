@@ -64,6 +64,15 @@ export const Footer: React.FC = () => {
           © 2026 NOL Synergy Corp. All rights reserved.
         </div>
       </div>
+
+      {/* Bottom AI Disclosure */}
+      <div className="border-t border-slate-800/80 bg-slate-950/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 text-center">
+          <p className="text-[11px] text-slate-400 font-medium">
+            안내: 이 웹페이지는 AI가 제작하였습니다.
+          </p>
+        </div>
+      </div>
     </footer>
   );
 };
