@@ -53,6 +53,7 @@ import {
   HotelDetail,
   ReviewItem,
 } from './types/synergy';
+import { heroImg } from './assets/images';
 
 export default function App() {
   const [packagesList, setPackagesList] = useState<SynergyPackage[]>(SYNERGY_PACKAGES);
@@ -243,7 +244,7 @@ export default function App() {
       vibe: 'DIY 나만의 맞춤 결합',
       tagline: '직접 선택한 티켓과 숙소의 18% 시너지 결합 패키지',
       description: '사용자 직접 선택 결합 상품입니다.',
-      heroImage: bundle.hotel.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg',
+      heroImage: bundle.hotel.image || heroImg,
       shortformClips: [],
       ticket: bundle.ticket,
       hotel: bundle.hotel,
@@ -291,7 +292,7 @@ export default function App() {
       vibe: '편안한 숙박 & 힐링',
       tagline: `${hotel.stars}성급 호텔 단독 예약 상품입니다.`,
       description: hotel.location,
-      heroImage: hotel.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg',
+      heroImage: hotel.image || heroImg,
       shortformClips: [],
       ticket: dummyTicket,
       hotel: hotel,
@@ -342,7 +343,7 @@ export default function App() {
       vibe: '공연 & 문화 예술 관람',
       tagline: `${ticket.venue}에서 펼쳐지는 공식 티켓 상품입니다.`,
       description: ticket.highlights.join(', '),
-      heroImage: ticket.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg',
+      heroImage: ticket.image || heroImg,
       shortformClips: [],
       ticket: ticket,
       hotel: dummyHotel,

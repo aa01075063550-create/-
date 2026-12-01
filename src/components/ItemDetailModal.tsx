@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { HotelDetail, TicketDetail, ReviewItem } from '../types/synergy';
+import { heroImg } from '../assets/images';
 
 interface ItemDetailModalProps {
   hotel?: HotelDetail | null;
@@ -72,8 +73,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
   const itemId = item.id;
   const itemTitle = hotel ? hotel.name : ticket!.title;
   const itemLocation = hotel ? hotel.location : `${ticket!.venueCity} · ${ticket!.venue}`;
-  const itemImage =
-    item.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg';
+  const itemImage = item.image || heroImg;
 
   return (
     <div

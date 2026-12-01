@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { HotelDetail } from '../types/synergy';
 import { ItemDetailModal } from './ItemDetailModal';
+import { heroImg } from '../assets/images';
 
 interface DestinationStayViewProps {
   hotels: HotelDetail[];
@@ -178,7 +179,7 @@ export const DestinationStayView: React.FC<DestinationStayViewProps> = ({
             {/* Visual Header */}
             <div className="relative h-52 overflow-hidden bg-slate-900">
               <img
-                src={hotel.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                src={hotel.image || heroImg}
                 alt={hotel.name}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"

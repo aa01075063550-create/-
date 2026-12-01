@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { TicketDetail } from '../types/synergy';
 import { ItemDetailModal } from './ItemDetailModal';
+import { heroImg } from '../assets/images';
 
 interface TicketViewProps {
   tickets: TicketDetail[];
@@ -166,7 +167,7 @@ export const TicketView: React.FC<TicketViewProps> = ({
               title="클릭하여 티켓 상세 정보 및 리뷰 보기"
             >
               <img
-                src={ticket.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                src={ticket.image || heroImg}
                 alt={ticket.title}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
@@ -340,7 +341,7 @@ export const TicketView: React.FC<TicketViewProps> = ({
             {/* Poster High-Res Canvas */}
             <div className="flex-1 overflow-y-auto p-4 flex items-center justify-center bg-black/60">
               <img
-                src={previewPosterTicket.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                src={previewPosterTicket.image || heroImg}
                 alt={previewPosterTicket.title}
                 referrerPolicy="no-referrer"
                 className="max-h-[62vh] w-auto object-contain rounded-xl shadow-2xl border border-white/10"

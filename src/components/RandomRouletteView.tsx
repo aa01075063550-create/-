@@ -12,6 +12,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { SynergyPackage, HotelDetail, TicketDetail } from '../types/synergy';
+import { heroImg } from '../assets/images';
 
 interface RandomRouletteViewProps {
   packages: SynergyPackage[];
@@ -57,11 +58,11 @@ export const RandomRouletteView: React.FC<RandomRouletteViewProps> = ({
       } else if (pickMode === 'hotel') {
         const rand = hotels[Math.floor(Math.random() * hotels.length)];
         setDisplayTitle(rand.name);
-        setDisplayImage(rand.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg');
+        setDisplayImage(rand.image || heroImg);
       } else {
         const rand = tickets[Math.floor(Math.random() * tickets.length)];
         setDisplayTitle(rand.title);
-        setDisplayImage(rand.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg');
+        setDisplayImage(rand.image || heroImg);
       }
 
       if (counter >= 15) {
@@ -150,7 +151,7 @@ export const RandomRouletteView: React.FC<RandomRouletteViewProps> = ({
             <div className="py-12 space-y-4 animate-pulse">
               <div className="w-20 h-20 rounded-2xl mx-auto overflow-hidden shadow-lg border-2 border-white/40">
                 <img
-                  src={displayImage || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                  src={displayImage || heroImg}
                   alt="rolling"
                   className="w-full h-full object-cover"
                 />
@@ -221,7 +222,7 @@ export const RandomRouletteView: React.FC<RandomRouletteViewProps> = ({
                 <div className="space-y-3">
                   <div className="relative h-48 rounded-xl overflow-hidden shadow-lg">
                     <img
-                      src={pickedHotel.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                      src={pickedHotel.image || heroImg}
                       alt={pickedHotel.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
@@ -266,7 +267,7 @@ export const RandomRouletteView: React.FC<RandomRouletteViewProps> = ({
                 <div className="space-y-3">
                   <div className="relative h-48 rounded-xl overflow-hidden shadow-lg">
                     <img
-                      src={pickedTicket.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                      src={pickedTicket.image || heroImg}
                       alt={pickedTicket.title}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"

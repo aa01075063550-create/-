@@ -13,6 +13,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { SynergyPackage, HotelDetail, TicketDetail } from '../types/synergy';
+import { heroImg } from '../assets/images';
 
 interface ScratchLotteryViewProps {
   packages: SynergyPackage[];
@@ -493,7 +494,7 @@ export const ScratchLotteryView: React.FC<ScratchLotteryViewProps> = ({
 
                   <div className="relative h-44 rounded-xl overflow-hidden shadow-md">
                     <img
-                      src={wonHotel.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                      src={wonHotel.image || heroImg}
                       alt={wonHotel.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
@@ -545,7 +546,7 @@ export const ScratchLotteryView: React.FC<ScratchLotteryViewProps> = ({
 
                   <div className="relative h-44 rounded-xl overflow-hidden shadow-md">
                     <img
-                      src={wonTicket.image || '/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg'}
+                      src={wonTicket.image || heroImg}
                       alt={wonTicket.title}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Search, MapPin, Sparkles, Footprints, Ticket, ShieldCheck, ChevronRight } from 'lucide-react';
 import { DestinationCode, SynergyCategory } from '../types/synergy';
+import { heroImg } from '../assets/images';
 
 interface HeroSectionProps {
   selectedDestination: DestinationCode | 'all';
@@ -43,7 +44,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Background with measured contrast scrim */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/hero_travel_ticket_synergy_1793686256120.jpg"
+          src={heroImg}
           alt="Travel and Ticket Synergy Hero"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover opacity-35 scale-105 transition-transform duration-1000"
